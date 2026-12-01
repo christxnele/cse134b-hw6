@@ -1,0 +1,90 @@
+---
+layout: base.njk
+title: Food & Drink Map
+description: An overview of Christine's current hobbies and interests.
+---
+
+    <main class="food-page">
+
+
+      <a class="back-link" href="/about/hobbies/">
+        <span aria-hidden="true">&larr;</span> Hobbies</a
+      >
+
+      <hgroup>
+        <p class="meta-data">San Diego · 5 spots</p>
+        <h1>Food & Drink map</h1>
+      </hgroup>
+      <p class="food-intro">short paragraph desc under title</p>
+
+      <div class="filter-row">
+        <p id="food-filter" class="label">Filter</p>
+        <div role="group" aria-labelledby="food-filter">
+          <button type="button" class="selected" aria-pressed="true">All</button>
+          <button type="button" aria-pressed="false">Coffee</button>
+          <button type="button" aria-pressed="false">Boba</button>
+          <button type="button" aria-pressed="false">Eats</button>
+          <button type="button" aria-pressed="false">Desserts</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <iframe
+          src="https://www.google.com/maps/d/u/0/embed?mid=18zEipnYEa5juQH65ZODKguQ8gQBVmUU&ehbc=2E312F"
+          width="640"
+          height="480"
+          title="SD Food & Drink map"
+          loading="lazy"
+        ></iframe>
+
+        <ol class="spot-list">
+          <li>
+            <h2>Spot name</h2>
+            <ul class="spot-tags">
+              <li>Coffee</li>
+              <li>Area</li>
+            </ul>
+            <p>short desc of the spot and my order</p>
+          </li>
+          <li>
+            <h2>Spot name</h2>
+            <ul class="spot-tags">
+              <li>Boba</li>
+              <li>Area</li>
+            </ul>
+            <p>short desc of the spot and my order</p>
+          </li>
+          <li>
+            <h2>Spot name</h2>
+            <ul class="spot-tags">
+              <li>Eats</li>
+              <li>Area</li>
+            </ul>
+            <p>short desc of the spot and my order</p>
+          </li>
+          <li>
+            <h2>Spot name</h2>
+            <ul class="spot-tags">
+              <li>Eats</li>
+              <li>Area</li>
+            </ul>
+            <p>short desc of the spot and my order</p>
+          </li>
+          <li>
+            <h2>Spot name</h2>
+            <ul class="spot-tags">
+              <li>Desserts</li>
+              <li>Area</li>
+            </ul>
+            <p>short desc of the spot and my order</p>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="spot-rec">
+        <p>Have a rec for me?</p>
+        <p>I'm open to anything!</p>
+        <a class="button-filled" href="/contact/">Send a spot!</a>
+      </aside>
+    </main>
+   

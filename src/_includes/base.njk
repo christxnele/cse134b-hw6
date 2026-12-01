@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{ description }}" />
+    <link rel="stylesheet" href="/style.css">
+    {% if extraCss %}<link rel="stylesheet" href="{{ extraCss }}" />{% endif %}
+    <!-- no defer: applies the saved theme before the page paints -->
+    <script src="/theme.js"></script>
+    <link rel="icon" href="/favicon.svg" />
+    <title>Christine Le | {{ title }}</title>
+    {% if extraJs %}<script src="{{ extraJs }}" defer></script>{% endif %}  
+  </head>
+  <body>
+    <noscript>
+      <p>
+        JavaScript is turned off. Everything still works, but the light/dark theme switch isn't available.
+      </p>
+    </noscript>
+
+    {% include "header.njk" %}
+
+    {{ content | safe }}
+
+    {% include "footer.njk" %}
+  </body>
+</html>

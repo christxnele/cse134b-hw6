@@ -1,0 +1,105 @@
+---
+layout: base.njk
+title: Hobbies
+description: An overview of Christine's current hobbies and interests.
+---
+
+    <main class="hobbies-page">
+
+      <a class="back-link" href="/about/"><span aria-hidden="true">&larr;</span> About</a>
+
+      <hgroup>
+        <p class="meta-data">Off the clock</p>
+        <h1>Hobbies & Interests</h1>
+      </hgroup>
+      <p class="hobbies-intro">intro paragraph describing me/my hobbies</p>
+
+      <section class="hobby" id="climbing">
+        <hgroup>
+          <p class="label">(01)</p>
+          <h2>Climbing</h2>
+        </hgroup>
+        <div class="hobby-context">
+          <p>description describing climbing</p>
+          <dl>
+            <dt>Since</dt>
+            <dd><time datetime="2025-08">August 2025</time></dd>
+            <dt>Home gym</dt>
+            <dd>Movement Fountain Valley</dd>
+            <dt id="climbing-progress">Working on</dt>
+            <dd>
+              Sending a V3!
+              <progress
+                max="100"
+                value="50"
+                aria-labelledby="climbing-progress"
+              >
+                50%
+              </progress>
+            </dd>
+          </dl>
+        </div>
+        <picture class="hobby-media">
+          <source srcset="/media/placeholder-image.webp" type="image/webp" />
+          <img
+            src="/media/placeholder-image.jpg"
+            width="75"
+            height="75"
+            alt="temporary image"
+          />
+        </picture>
+      </section>
+
+      <section class="hobby" id="snowboarding">
+        <hgroup>
+          <p class="label">(02)</p>
+          <h2>Snowboarding</h2>
+        </hgroup>
+        <div class="hobby-context">
+          <p>description describing snowboarding</p>
+          <dl>
+            <dt>Since</dt>
+            <dd><time datetime="2022-12">December 2022</time></dd>
+            <dt>Fav Mountain</dt>
+            <dd>Mammoth</dd>
+            <dt id="snowboard-progress">Working on</dt>
+            <dd>Park tricks + My first black diamond</dd>
+          </dl>
+        </div>
+        <picture class="hobby-media">
+          <source srcset="/media/placeholder-image.webp" type="image/webp" />
+          <img
+            src="/media/placeholder-image.jpg"
+            width="75"
+            height="75"
+            alt="temporary image"
+          />
+        </picture>
+      </section>
+
+      <section class="hobby">
+        <hgroup>
+          <p class="label">(03)</p>
+          <h2>Finding new food & drink spots</h2>
+        </hgroup>
+        <div class="hobby-context">
+          <p>description describing food and drinks</p>
+
+          <p>
+            <a class="button-filled" href="/about/food-map/"
+              >Open my food map <span aria-hidden="true">&rarr;</span></a
+            >
+          </p>
+        </div>
+        <picture class="hobby-media">
+          <source srcset="/media/placeholder-image.webp" type="image/webp" />
+          <img
+            src="/media/placeholder-image.jpg"
+            width="75"
+            height="75"
+            alt="map of Orange county and san diego with pins on my favorite food and drink spots"
+          />
+        </picture>
+      </section>
+    </main>
+   
