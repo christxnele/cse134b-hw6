@@ -1,0 +1,108 @@
+---
+layout: base.njk
+---
+
+    <main class="project-detail">
+
+      <a class="back-link" href="/projects/"
+        ><span aria-hidden="true">&larr;</span> All Projects</a
+      >
+      <hgroup>
+        <p class="proj-meta-line">
+          <span>{{ event }} · <time datetime="{{ page.date | isoMonth }}">{{ page.date | monthYear }}</time></span>
+        </p>
+        <h1>{{ title }}</h1>
+      </hgroup>
+      <p class="proj-desc">{{ summary }}</p>
+
+      {%- if links %}
+      <ul class="proj-links">
+        {%- for link in links %}
+        <li>
+          <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"
+            >{{ link.label }} <span aria-hidden="true">↗</span></a
+          >
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+
+      <div class="proj-body">
+        <div class="proj-media">
+          {%- if video %}
+          <figure>
+            <iframe
+              width="560"
+              height="315"
+              src="{{ video.src }}"
+              title="{{ video.title }}"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </figure>
+          {%- endif %}
+
+          {%- if images %}
+          <figure>
+            {%- for img in images %}
+            <img src="{{ img.src }}" width="301" height="578" alt="{{ img.alt }}" loading="lazy" />
+            {%- endfor %}
+          </figure>
+          {%- endif %}
+
+          {%- if tech %}
+          <p>Built with</p>
+          <ul class="proj-tags">
+            {%- for t in tech %}
+            <li><tool-tag>{{ t }}</tool-tag></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+
+        <div class="proj-context">
+          <dl>
+            <dt>My Role</dt>
+            <dd>{{ role }}</dd>
+            <dt>Team</dt>
+            <dd>{{ team }}</dd>
+          </dl>
+
+          {#- Overview / What I did, written in Markdown in the project file #}
+          {{ content | safe }}
+
+          {%- if award %}
+          <aside class="proj-award">
+            <h2>Award</h2>
+            <p><strong>{{ award }}</strong></p>
+          </aside>
+          {%- endif %}
+        </div>
+      </div>
+
+      {#-
+        collections.projects is sorted oldest -> newest, but the index shows
+        newest first. So the "Previous" card (left) is the newer project and
+        "Next" (right) is the older one, matching the order on /projects/.
+      #}
+      {%- set newer = collections.projects | getNextCollectionItem %}
+      {%- set older = collections.projects | getPreviousCollectionItem %}
+      {%- if newer or older %}
+      <nav class="more-projects" aria-label="More projects">
+        {%- if newer %}
+        <a class="proj-prev" href="{{ newer.url }}">
+          <p><span aria-hidden="true">&larr;</span> Previous</p>
+          <p>{{ newer.data.title }}</p>
+        </a>
+        {%- endif %}
+        {%- if older %}
+        <a href="{{ older.url }}">
+          <p>Next <span aria-hidden="true">&rarr;</span></p>
+          <p>{{ older.data.title }}</p>
+        </a>
+        {%- endif %}
+      </nav>
+      {%- endif %}
+    </main>

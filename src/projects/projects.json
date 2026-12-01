@@ -1,0 +1,7 @@
+{
+  "layout": "project.njk",
+  "tags": "projects",
+  "eleventyComputed": {
+    "description": "{{ summary }}"
+  }
+}

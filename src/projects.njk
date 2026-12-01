@@ -1,0 +1,42 @@
+---
+layout: base.njk
+title: Projects
+description: A list of Christine's most recent projects and her contributions.
+---
+    <main class="projects-page">
+
+      <hgroup>
+        <p class="meta-data">Things I've built</p>
+        <h1>Projects</h1>
+      </hgroup>
+      <p class="page-intro">
+        Apps I've built on teams and at hackathons. Open one to see what I
+        worked on and the tech behind it.
+      </p>
+
+      <div class="proj-grid">
+        {#- collections are sorted oldest first so reverse to show newest first #}
+        {%- for project in collections.projects | reverse %}
+        <article class="proj-card">
+          <p class="proj-meta-line">
+            <span>({{ "0" if loop.index < 10 }}{{ loop.index }})</span>
+            <span>{{ project.data.event }} · <time datetime="{{ project.date | isoMonth }}">{{ project.date | monthYear }}</time></span>
+          </p>
+          <h2>{{ project.data.title }}</h2>
+          <p class="proj-desc">{{ project.data.summary }}</p>
+          {%- if project.data.tech %}
+          <ul class="proj-tags">
+            {%- for t in project.data.tech %}
+            <li><tool-tag>{{ t }}</tool-tag></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          <p class="proj-view-link">
+            <a href="{{ project.url }}"
+              >View {{ project.data.title }} <span aria-hidden="true">&rarr;</span></a
+            >
+          </p>
+        </article>
+        {%- endfor %}
+      </div>
+    </main>
