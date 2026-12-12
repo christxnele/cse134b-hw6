@@ -1,0 +1,17 @@
+---
+permalink: /projects-data.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for project in collections.projects | reverse %}
+  {
+    "slug": {{ project.fileSlug | dump | safe }},
+    "title": {{ project.data.title | dump | safe }},
+    "summary": {{ project.data.summary | dump | safe }},
+    "role": {{ project.data.role | dump | safe }},
+    "event": {{ project.data.event | dump | safe }},
+    "tech": {{ project.data.tech | dump | safe }},
+    "url": {{ project.url | url | dump | safe }}
+  }{% if not loop.last %},{% endif %}
+{%- endfor %}
+]

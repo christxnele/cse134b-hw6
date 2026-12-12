@@ -3,5 +3,7 @@
   "tags": "projects",
   "eleventyComputed": {
     "description": "{{ summary }}"
-  }
+  },
+  "extraCss": "/repo-activity.css",
+  "extraJs": "/repo-activity.js"
 }

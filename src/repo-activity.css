@@ -1,0 +1,218 @@
+/*
+  Recent activity section on project pages (src/_includes/project.njk)
+  and the <repo-activity> component (src/repo-activity.js).
+
+  Colors come only from the site's theme variables in style.css, so the
+  section follows light/dark mode automatically. The --activity-* properties
+  below are the component's own knobs, set from those theme variables.
+*/
+.proj-activity {
+    --activity-surface: var(--color-surface);
+    --activity-border: var(--color-text);
+    --activity-row-border: var(--color-muted);
+    --activity-selected-bg: var(--color-text);
+    --activity-selected-text: var(--color-bg);
+
+    padding: 2rem 0 2.5rem;
+    border-bottom: 1px solid var(--color-text);
+}
+
+/* heading + subtitle on the left, toggle + GitHub link on the right */
+.activity-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.activity-header h2 {
+    font-size: 1.75rem;
+    border-bottom: none;
+    padding: 0;
+    margin: 0;
+}
+
+.activity-sub {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.activity-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.85rem;
+}
+
+/* segmented toggle: two joined buttons, the pressed one is filled */
+.activity-filter {
+    display: inline-flex;
+    border: 1px solid var(--activity-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* display above would otherwise override the hidden attribute */
+.activity-filter[hidden] {
+    display: none;
+}
+
+.activity-filter button {
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    background-color: transparent;
+    border: none;
+    padding: 0.45em 1em;
+    cursor: pointer;
+}
+
+.activity-filter button + button {
+    border-left: 1px solid var(--activity-border);
+}
+
+.activity-filter button:hover {
+    background-color: var(--color-band);
+}
+
+/* styled from aria-pressed, so the look always matches what screen readers announce */
+.activity-filter button[aria-pressed="true"] {
+    color: var(--activity-selected-text);
+    background-color: var(--activity-selected-bg);
+}
+
+/* keep the focus ring inside the rounded group so overflow doesn't clip it */
+.activity-filter button:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ---- the component ---- */
+repo-activity {
+    display: block;
+}
+
+repo-activity > p {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+repo-activity table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--activity-surface);
+    border: 1px solid var(--activity-border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+repo-activity table[hidden] {
+    display: none;
+}
+
+repo-activity th {
+    text-align: left;
+    font-weight: normal;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--activity-border);
+}
+
+repo-activity th,
+repo-activity td {
+    padding: 0.75rem 1.1rem;
+}
+
+repo-activity tbody tr + tr td {
+    border-top: 1px dashed var(--activity-row-border);
+}
+
+repo-activity .commit-author,
+repo-activity .commit-date {
+    width: 11rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+
+repo-activity th:nth-child(2),
+repo-activity th:nth-child(3) {
+    width: 11rem;
+}
+
+repo-activity a {
+    overflow-wrap: anywhere; /* long branch names can wrap */
+}
+
+repo-activity button {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--color-text);
+    background-color: transparent;
+    border: 1px solid var(--color-text);
+    border-radius: 8px;
+    padding: 0.4em 1em;
+    cursor: pointer;
+}
+
+repo-activity button:hover {
+    background-color: var(--color-band);
+}
+
+/*
+  Narrow screens: instead of a sideways-scrolling table, each commit becomes
+  a small card: message on top, "author · date" underneath.
+*/
+@media (max-width: 760px) {
+    .activity-header {
+        align-items: flex-start;
+    }
+
+    repo-activity table,
+    repo-activity tbody,
+    repo-activity tr,
+    repo-activity td {
+        display: block;
+    }
+
+    repo-activity thead {
+        display: none;
+    }
+
+    repo-activity td {
+        padding: 0;
+    }
+
+    repo-activity tbody tr {
+        padding: 0.75rem 1rem;
+    }
+
+    repo-activity tbody tr + tr {
+        border-top: 1px dashed var(--activity-row-border);
+    }
+
+    repo-activity tbody tr + tr td {
+        border-top: none;
+    }
+
+    repo-activity .commit-author,
+    repo-activity .commit-date {
+        display: inline;
+        width: auto;
+        font-size: 0.75rem;
+    }
+
+    repo-activity .commit-author::after {
+        content: " · ";
+    }
+
+    repo-activity td:first-child {
+        margin-bottom: 0.25rem;
+    }
+}

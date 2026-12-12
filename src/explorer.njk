@@ -1,0 +1,38 @@
+---
+layout: base.njk
+title: Project Explorer
+description: Search Christine's projects by the tech they use.
+extraJs: /explorer.js
+---
+    <main class="projects-page">
+      <hgroup>
+        <p class="meta-data">Find a project</p>
+        <h1>Project Explorer</h1>
+      </hgroup>
+
+      <noscript>
+        <p>The explorer needs JavaScript. You can still see every project on the <a href="/projects/">Projects page</a>.</p>
+      </noscript>
+
+      <!-- View 1: search form + results list -->
+      <section id="list-view">
+        <form id="search-form">
+          <label for="tech">Search by tech</label>
+          <input id="tech" name="tech" list="tech-list" placeholder="e.g. React" required />
+          <datalist id="tech-list"></datalist>
+          <button type="submit" class="button">Search</button>
+        </form>
+        <p id="status" role="status"></p>
+        <div id="results" class="proj-grid"></div>
+      </section>
+
+      <!-- View 2: one project's details -->
+      <section id="detail-view" hidden>
+        <p><a id="back-link" href="/explorer/">&larr; Back to results</a></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-meta" class="meta-data"></p>
+        <p id="detail-summary"></p>
+        <ul id="detail-tech" class="proj-tags"></ul>
+        <p><a id="detail-link" href="/projects/">Read the full project page</a></p>
+      </section>
+    </main>

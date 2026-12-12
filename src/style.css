@@ -14,6 +14,7 @@
     --color-muted: #7a7a72;
     --color-frame-fill: #e8eedc;
     --color-band: #e9e8dd;
+    --color-surface: #f7f6f0; /* raised panels, e.g. the commit table */
     --color-tag: #d5e0bf;
     --color-nav-hover: #c6c3ad;
     --color-nav-border: rgb(111, 110, 110);
@@ -40,6 +41,7 @@
     --color-nav: #56623f;
     --color-accent: #a3ad98;
     --color-band: #2f322b;
+    --color-surface: #2c2e28;
     --color-frame-fill: #323a29;
     --color-text: #d6d3c4;
     --color-muted: #a09f93;
@@ -1102,7 +1104,7 @@ tool-tag {
 /* map on the left, scrollable list of spots on the right */
 .map-layout {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr;
     gap: 1rem;
     margin-bottom: 1.5rem;
 }
@@ -1277,36 +1279,6 @@ tool-tag {
 
 .proj-view-link a:hover {
     color: var(--color-accent);
-}
-
-/* EXPERIMENT PAGE: pass the site's colors to the component */
-
-fact-panel {
-    --panel-background: var(--color-band, white);
-    --panel-text: var(--color-text, black);
-    --panel-border: var(--color-accent, gray);
-    --panel-button-font: var(--font-display, inherit);
-    --panel-button-text: var(--color-nav-text, white);
-    --panel-button-background: #56623f;
-}
-
-/* outside button, matches the filter btns */
-#toggle-details {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-text);
-    border-radius: var(--radius);
-    padding: 0.15em 0.9em;
-    margin-bottom: 1rem;
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-#toggle-details:hover {
-    transform: scale(1.02);
-    background-color: var(--color-band);
 }
 
 /* PROJECT DETAIL PAGES */
@@ -1682,4 +1654,29 @@ fact-panel {
     ::view-transition-new(root) {
         animation-duration: 0.35s;
     }
+}
+
+/* EXPLORER SEARCH: input matches the outlined .button */
+#search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+#search-form input {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius);
+    padding: 0.6em 1.1em;
+    min-width: 14rem;
+}
+
+#search-form button {
+    background-color: transparent;
+    cursor: pointer;
 }

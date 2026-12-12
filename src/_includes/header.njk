@@ -4,10 +4,10 @@
         <ul class="header-links">
           {%- set navItems = [
             { url: "/projects/", label: "Projects" },
+            { url: "/explorer/", label: "Explorer" },
             { url: "/experience/", label: "Experience" },
             { url: "/about/", label: "About" },
-            { url: "/contact/", label: "Contact" },
-            { url: "/experiment/", label: "Experiment" }
+            { url: "/contact/", label: "Contact" }
           ] %}
           {%- for item in navItems %}
           <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a></li>
