@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "studybud",
+    "title": "StudyBud",
+    "summary": "A web app that matches students who share classes so they can form study groups and connect.",
+    "role": "Mentor",
+    "event": "ACM Projects",
+    "tech": ["React","Express","MongoDB","Node.js","REST APIs"],
+    "url": "/cse134b-hw6/projects/studybud/"
+  },
+  {
+    "slug": "piggy",
+    "title": "Piggy.ai",
+    "summary": "An AI budgeting app that reads your bank statement PDFs and turns them into a spending dashboard you can ask questions about.",
+    "role": "Backend Developer",
+    "event": "DiamondHacks",
+    "tech": ["React","TypeScript","Node.js","Express","MongoDB","Gemini API","JWT","Google OAuth"],
+    "url": "/cse134b-hw6/projects/piggy/"
+  },
+  {
+    "slug": "decidr",
+    "title": "Decidr",
+    "summary": "A mobile app that ends the \"where do you want to eat?\" debate by picking a great nearby restaurant for your group.",
+    "role": "Full Stack Developer",
+    "event": "ACM Projects",
+    "tech": ["React Native","Expo","TypeScript","Node.js","REST API"],
+    "url": "/cse134b-hw6/projects/decidr/"
+  }
+]
