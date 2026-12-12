@@ -11,6 +11,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/repo-activity.js");
   eleventyConfig.addPassthroughCopy("src/repo-activity.css");
   eleventyConfig.addPassthroughCopy("src/explorer.js");
+  // tells GitHub Pages to serve _site as-is instead of running Jekyll on it
+  eleventyConfig.addPassthroughCopy("src/.nojekyll");
 
 
   eleventyConfig.addFilter("monthYear", (date) =>
